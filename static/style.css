@@ -1,0 +1,15 @@
+:root{--navy:#152b49;--blue:#2457a6;--muted:#6c7a8c;--line:#e8edf3}
+body{background:#f5f7fb;color:#1d2939;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-nav{background:var(--navy)}
+.hero{border-radius:20px;color:white;background:linear-gradient(120deg,#172f50,#315f9e);box-shadow:0 12px 30px #1b35551c}
+.hero h1{max-width:850px}.eyebrow{font-size:.72rem;letter-spacing:.13em;font-weight:800;opacity:.75}
+.stat-card,.panel,.auth-card,.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #1d293908}
+.stat-card small{color:var(--muted);display:block;margin-bottom:8px}.stat-card div{font-size:1.55rem;font-weight:750}
+.stat-card.income div{color:#13834a}.stat-card.expense div{color:#c33b45}.stat-card.balance div{color:#2457a6}
+.list-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit}
+.list-line:last-child{border:0}.list-line small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.admin-action{display:block;padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px;text-decoration:none;color:#2457a6;font-weight:700;font-size:1.1rem}
+.admin-action:hover{border-color:#2457a6;background:#f7faff}
+.auth-card,.form-card{max-width:560px;margin:30px auto}.year-select{max-width:220px}
+.table{margin:0}.table thead th{color:#667085;font-size:.82rem;font-weight:650;border-bottom-color:var(--line)}
+footer{margin-top:50px}
