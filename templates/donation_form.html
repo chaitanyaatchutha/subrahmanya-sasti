@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<div class="form-card">
+  <h1 class="h3">కొత్త విరాళం</h1>
+  {% if year %}<p class="text-secondary small mb-3">Festival year: {{ year.year }} (selected automatically)</p>{% endif %}
+  <form method="post">
+    <label class="form-label">దాత పేరు</label>
+    <input class="form-control mb-3" name="donor_name" maxlength="150" required autofocus>
+
+    <label class="form-label">Amount (₹)</label>
+    <input class="form-control mb-3" type="number" min="1" step="1" inputmode="numeric" name="amount" required>
+
+    <label class="form-label">Payment method</label>
+    <select class="form-select mb-3" name="payment_method" required>
+      <option value="Cash">Cash</option>
+      <option value="Phone Pay">Phone Pay</option>
+    </select>
+
+    <button class="btn btn-primary" {% if not year %}disabled{% endif %}>Save donation</button>
+    <a class="btn btn-light" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+  </form>
+  {% if not year %}<p class="text-danger small mt-3">No festival year exists. Ask the superadmin to create one first.</p>{% endif %}
+</div>
+{% endblock %}

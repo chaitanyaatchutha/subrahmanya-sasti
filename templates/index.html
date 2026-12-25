@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Festival Dashboard{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+ <span class="eyebrow">OFFICIAL FESTIVAL ACCOUNTS</span>
+ <h1 class="display-6 fw-bold mt-2">{{ festival }}</h1>
+</section>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+ <h2 class="h4 mb-0">Financial overview</h2>
+ <form><select class="form-select" name="year" onchange="this.form.submit()">
+ {% for y in years %}<option value="{{ y.year }}" {% if year and y.id == year.id %}selected{% endif %}>{{ y.year }}</option>{% endfor %}
+ </select></form>
+</div>
+{% if year %}
+<div class="row g-3 mb-4">
+ <div class="col-md-3"><div class="stat-card"><small>గత సంవత్సరం నిల్వ</small><div>₹{{ "{:,.2f}".format(summary.opening) }}</div></div></div>
+ <div class="col-md-3"><div class="stat-card income"><small>మొత్తం వచ్చిన విరాళములు</small><div>₹{{ "{:,.2f}".format(summary.donations) }}</div></div></div>
+ <div class="col-md-3"><div class="stat-card expense"><small>మొత్తం అయిన ఖర్చు</small><div>₹{{ "{:,.2f}".format(summary.expenses) }}</div></div></div>
+ <div class="col-md-3"><div class="stat-card balance"><small>ఈ సంవత్సరం నిల్వ</small><div>₹{{ "{:,.2f}".format(summary.closing) }}</div></div></div>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="{{ url_for('yearly_pdf', year=year.year) }}">Download {{ year.year }} PDF report</a><a class="btn btn-outline-secondary" href="{{ url_for('public_donations', year=year.year) }}">All donations</a><a class="btn btn-outline-secondary" href="{{ url_for('public_expenses', year=year.year) }}">All expenses</a></div>
+<div class="row g-4">
+ <div class="col-lg-6"><div class="panel"><h3 class="h5">Recent donations</h3>{% for d in donations %}<div class="list-line"><span>{{ d.donor.name }}<small>{{ d.donated_on }}</small></span><strong class="text-success">₹{{ "{:,.2f}".format(d.amount) }}</strong></div>{% else %}<p class="text-secondary">No donations recorded yet.</p>{% endfor %}</div></div>
+ <div class="col-lg-6"><div class="panel"><h3 class="h5">Recent expenses</h3>{% for e in expenses %}<div class="list-line"><span>{{ e.title }}<small>{% if e.category %}{{ e.category }} · {% endif %}{{ e.spent_on }}</small></span><strong class="text-danger">₹{{ "{:,.2f}".format(e.amount) }}</strong></div>{% else %}<p class="text-secondary">No expenses recorded yet.</p>{% endfor %}</div></div>
+</div>
+{% else %}<div class="alert alert-info">Festival accounts have not been set up yet. An administrator can create the first year.</div>{% endif %}
+{% endblock %}

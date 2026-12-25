@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Find a donor</h1><p class="text-secondary">Search by donor name to see their recorded contribution history.</p>
+<form class="d-flex gap-2 mb-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Enter donor name"><button class="btn btn-primary">Search</button></form>
+{% if q %}<div class="panel">{% for d in donors %}<a class="list-line text-decoration-none" href="{{ url_for('donor_detail', donor_id=d.id) }}"><span class="fw-semibold">{{ d.name }}</span><span>View history →</span></a>{% else %}<p class="text-secondary mb-0">No matching donors found.</p>{% endfor %}</div>{% endif %}{% endblock %}

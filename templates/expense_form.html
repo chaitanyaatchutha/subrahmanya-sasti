@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<div class="form-card"><h1 class="h3">Add expense</h1><form method="post">
+<label class="form-label">Expense name</label><input class="form-control mb-3" name="title" maxlength="180" required autofocus>
+<label class="form-label">Amount (₹)</label><input class="form-control mb-3" type="number" min="0.01" step="0.01" name="amount" required>
+<button class="btn btn-primary" {% if not year %}disabled{% endif %}>Save expense</button> <a class="btn btn-light" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+</form></div>{% endblock %}
