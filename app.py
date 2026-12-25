@@ -94,7 +94,8 @@ class AuditLog(db.Model):
     details = db.Column(db.String(500))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     user = db.relationship("User")
-
+with app.app_context():
+    db.create_all()
 
 @login_manager.user_loader
 def load_user(user_id):
